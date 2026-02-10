@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Special Elite', monospace;
+  background: #050508;
+  color: #d0d0d0;
+  overflow-x: hidden;
+}
+
+.fog::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("../assets/particles.png") repeat;
+  opacity: 0.05;
+  animation: drift 60s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
+.container {
+  max-width: 700px;
+  margin: 80px auto;
+  padding: 30px;
+  background: rgba(10, 10, 15, 0.85);
+  border: 1px solid #2a0000;
+  box-shadow: 0 0 40px rgba(120, 0, 0, 0.3);
+}
+
+.subtitle {
+  color: #888;
+  font-size: 0.9em;
+}
+
+.entry-list {
+  list-style: none;
+  padding: 0;
+}
+
+.entry-list li {
+  margin: 15px 0;
+}
+
+a {
+  color: #b30000;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ff3333;
+}
+
+.warning {
+  margin-top: 40px;
+  font-size: 0.8em;
+  color: #660000;
+}
+
+.diary p {
+  line-height: 1.6;
+}
+
+.meta {
+  font-size: 0.8em;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+.red {
+  color: #ff3333;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 30px;
+  font-size: 0.8em;
+}
+.glitch {
+  position: relative;
+  color: #e6e6e6;
+}
+
+.glitch.active::before,
+.glitch.active::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0.8;
+}
+
+.glitch.active::before {
+  color: #ff0000;
+  transform: translate(2px, -1px);
+}
+
+.glitch.active::after {
+  color: #00ffff;
+  transform: translate(-2px, 1px);
+}
